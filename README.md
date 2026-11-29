@@ -21,6 +21,10 @@
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background-color: var(--light);
             color: var(--dark);
@@ -30,10 +34,12 @@
         header {
             background-color: var(--primary);
             color: white;
-            padding: 1.5rem 5%;
+            padding: 1.25rem 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
             position: sticky;
             top: 0;
             z-index: 100;
@@ -41,19 +47,27 @@
         }
 
         .logo {
-            font-size: 1.5rem;
+            font-size: 1.35rem;
             font-weight: 800;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
             display: flex;
             align-items: center;
             gap: 10px;
+            white-space: nowrap;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
         }
 
         nav a {
             color: white;
             text-decoration: none;
-            margin-left: 2rem;
             font-weight: 500;
+            white-space: nowrap;
             transition: color 0.3s;
         }
 
@@ -65,19 +79,20 @@
             background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
             color: white;
             text-align: center;
-            padding: 6rem 5%;
+            padding: 5.5rem 5%;
         }
 
         .hero h1 {
-            font-size: 3rem;
+            font-size: 2.8rem;
             margin-bottom: 1rem;
+            line-height: 1.2;
         }
 
         .hero p {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             max-width: 720px;
             margin: 0 auto 2rem;
-            opacity: 0.9;
+            opacity: 0.92;
         }
 
         .btn {
@@ -91,6 +106,7 @@
             cursor: pointer;
             text-decoration: none;
             display: inline-block;
+            white-space: nowrap;
             transition: transform 0.2s, box-shadow 0.2s;
         }
 
@@ -100,21 +116,21 @@
         }
 
         .section {
-            padding: 5rem 5%;
+            padding: 4.5rem 5%;
             max-width: 1200px;
             margin: 0 auto;
         }
 
         .section-title {
             text-align: center;
-            font-size: 2.2rem;
+            font-size: 2.1rem;
             color: var(--primary);
-            margin-bottom: 3rem;
+            margin-bottom: 2.5rem;
         }
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 2rem;
         }
 
@@ -134,7 +150,7 @@
         .card h3 {
             color: var(--primary);
             margin-bottom: 0.75rem;
-            font-size: 1.4rem;
+            font-size: 1.35rem;
         }
 
         .card p {
@@ -150,19 +166,20 @@
             font-size: 0.85rem;
             font-weight: 600;
             margin-bottom: 1rem;
+            white-space: nowrap;
         }
 
         .history-box {
             background: white;
             border-left: 5px solid var(--secondary);
-            padding: 2.5rem;
+            padding: 2.25rem;
             border-radius: 0 12px 12px 0;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
         }
 
         .history-box h3 {
             color: var(--primary);
-            font-size: 1.5rem;
+            font-size: 1.45rem;
         }
 
         .history-box p {
@@ -173,18 +190,19 @@
         .interactive-flush {
             text-align: center;
             background: #e0f2fe;
-            padding: 3rem;
+            padding: 2.75rem 2rem;
             border-radius: 12px;
             margin-top: 3rem;
         }
 
         .interactive-flush h3 {
             color: var(--primary);
-            font-size: 1.6rem;
+            font-size: 1.55rem;
         }
 
         .interactive-flush p.desc {
-            margin: 0.5rem 0 1.5rem;
+            margin: 0.5rem auto 1.5rem;
+            max-width: 600px;
             color: var(--gray);
         }
 
@@ -192,8 +210,8 @@
             margin-top: 1.25rem;
             font-weight: bold;
             color: var(--primary);
-            min-height: 24px;
-            font-size: 1.1rem;
+            min-height: 28px;
+            font-size: 1.05rem;
         }
 
         footer {
@@ -207,13 +225,18 @@
         @media (max-width: 768px) {
             header {
                 flex-direction: column;
-                gap: 1rem;
+                align-items: center;
+                text-align: center;
             }
-            nav a {
-                margin: 0 0.75rem;
+            nav {
+                justify-content: center;
+                gap: 0.75rem 1.25rem;
+            }
+            .hero {
+                padding: 4rem 5%;
             }
             .hero h1 {
-                font-size: 2.2rem;
+                font-size: 2rem;
             }
         }
     </style>
