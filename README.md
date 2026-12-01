@@ -17,6 +17,7 @@
 
     html {
         scroll-behavior: smooth;
+        scroll-padding-top: 90px;
     }
 
     body {
@@ -26,21 +27,29 @@
         display: flex;
         flex-direction: column;
         min-height: 100vh;
+        overflow-x: hidden;
     }
 
-    /* Выравниваем шапку по ширине основного контейнера (1200px) на больших экранах */
     header {
+        width: 100%;
         background-color: var(--primary);
         color: white;
-        padding: 1.25rem max(5%, calc((100% - 1200px) / 2));
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 1.5rem;
+        padding: 1.1rem 5%;
         position: sticky;
         top: 0;
         z-index: 100;
         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Внутренний ряд шапки выровнен ровно по 1200px как .section */
+    .header-inner,
+    header > div {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.5rem;
     }
 
     .logo {
@@ -51,12 +60,14 @@
         align-items: center;
         gap: 10px;
         white-space: nowrap;
+        flex-shrink: 0;
     }
 
     nav {
         display: flex;
         align-items: center;
-        gap: 2rem;
+        flex-wrap: nowrap;
+        gap: 1.75rem;
     }
 
     nav a {
@@ -72,14 +83,15 @@
     }
 
     .hero {
+        width: 100%;
         background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
         color: white;
         text-align: center;
-        padding: 6rem 5%;
+        padding: 5.5rem 5%;
     }
 
     .hero h1 {
-        font-size: 3rem;
+        font-size: 2.8rem;
         max-width: 900px;
         margin: 0 auto 1.25rem;
         line-height: 1.2;
@@ -88,14 +100,14 @@
     .hero p {
         font-size: 1.2rem;
         max-width: 720px;
-        margin: 0 auto 2.25rem;
+        margin: 0 auto 2rem;
         opacity: 0.92;
     }
 
     .btn {
         background-color: var(--accent);
         color: var(--dark);
-        padding: 0.9rem 2.4rem;
+        padding: 0.85rem 2.2rem;
         border: none;
         border-radius: 50px;
         font-size: 1rem;
@@ -116,20 +128,19 @@
         width: 100%;
         max-width: 1200px;
         margin: 0 auto;
-        padding: 4.5rem 2rem;
+        padding: 4rem 5%;
     }
 
     .section-title {
         text-align: center;
-        font-size: 2.2rem;
+        font-size: 2.1rem;
         color: var(--primary);
-        margin-bottom: 3rem;
+        margin-bottom: 2.5rem;
     }
 
-    /* Четкая сетка в 3 колонки на ПК */
     .grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 2rem;
         align-items: stretch;
     }
@@ -176,7 +187,7 @@
     .history-box {
         background: white;
         border-left: 5px solid var(--secondary);
-        padding: 2.5rem;
+        padding: 2.25rem;
         border-radius: 0 12px 12px 0;
         box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
     }
@@ -194,18 +205,18 @@
     .interactive-flush {
         text-align: center;
         background: #e0f2fe;
-        padding: 3rem 2rem;
+        padding: 2.75rem 2rem;
         border-radius: 12px;
         margin-top: 3rem;
     }
 
     .interactive-flush h3 {
         color: var(--primary);
-        font-size: 1.6rem;
+        font-size: 1.55rem;
     }
 
     .interactive-flush p.desc {
-        margin: 0.75rem auto 1.75rem;
+        margin: 0.5rem auto 1.5rem;
         max-width: 600px;
         color: var(--gray);
     }
@@ -219,6 +230,7 @@
     }
 
     footer {
+        width: 100%;
         background-color: var(--dark);
         color: white;
         text-align: center;
@@ -226,20 +238,21 @@
         margin-top: auto;
     }
 
-    /* Адаптация для планшетов */
     @media (max-width: 992px) {
         .grid {
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        nav {
+            gap: 1.1rem;
         }
     }
 
-    /* Адаптация для телефонов */
     @media (max-width: 768px) {
-        header {
+        .header-inner,
+        header > div {
             flex-direction: column;
             align-items: center;
             text-align: center;
-            padding: 1.25rem 5%;
         }
         nav {
             justify-content: center;
